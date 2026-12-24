@@ -156,6 +156,9 @@ INNO_APP_NAME ?= My App
 # Publisher/company name shown in installer metadata.
 INNO_APP_PUBLISHER ?= Your Company
 
+# Inno Setup privilege mode: admin (machine-wide) or lowest (per-user, no UAC).
+INNO_PRIVILEGES_REQUIRED ?= admin
+
 # Relative path (from repo root) to the app icon used by SetupIconFile.
 # Must point to a .ico file for Windows installers.
 INNO_APP_ICON ?= resources/logo.ico
@@ -163,8 +166,8 @@ INNO_APP_ICON ?= resources/logo.ico
 # One-file executable that the installer packages.
 INNO_APP_EXE ?= dist/myapp-windows.exe
 
-# Default install directory under Program Files.
-# Typical value: {autopf}\My App
+# Default install directory; auto constants resolve for the selected privilege mode.
+# Typical value: {autopf}\My App (user-local when INNO_PRIVILEGES_REQUIRED=lowest).
 INNO_DEFAULT_DIR_NAME ?= {autopf}\$(INNO_APP_NAME)
 
 # Default Start Menu group/folder name.

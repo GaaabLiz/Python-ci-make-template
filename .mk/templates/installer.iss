@@ -2,6 +2,7 @@
 AppName={#MyAppName}
 AppVersion={#@VERSION_DEFINE@}
 AppPublisher={#MyAppPublisher}
+PrivilegesRequired={#MyAppPrivilegesRequired}
 DefaultDirName={#MyAppDefaultDirName}
 DefaultGroupName={#MyAppDefaultGroupName}
 OutputDir={#MyAppOutputDir}

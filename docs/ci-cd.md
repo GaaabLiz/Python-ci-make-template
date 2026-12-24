@@ -53,7 +53,7 @@ Set these values in `project.mk`:
 - `CI_TEST_COMMAND`: how to run your tests
 - `CI_QUALITY_TARGETS`: which code-quality checks to run
 - `CI_BUILD_LINUX`, `CI_BUILD_MACOS`, and `CI_BUILD_WINDOWS`: which app builds to run
-- `RELEASE_ARTIFACTS` selects native assets and defaults to `dist/*`. Include the output path of the Windows installer when enabled.
+- `RELEASE_ARTIFACTS` selects native assets and defaults to `dist/*`. Include the output path of the Windows installer when enabled. `INNO_PRIVILEGES_REQUIRED` accepts admin or lowest; lowest installs per-user without UAC.
 - `RELEASE_TARGET_BRANCH`: the branch that release tags must belong to; optional API documentation PRs target this branch
 - `CI_ENABLE_..._PUBLISH`: optional publication jobs; see each publisher's guide
 

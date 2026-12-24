@@ -66,6 +66,7 @@ gen-inno-iss:
 		"$(INNO_SETUP_VERSION_VARIABLE)" \
 		"$(INNO_APP_NAME)" \
 		"$(INNO_APP_PUBLISHER)" \
+		"$(INNO_PRIVILEGES_REQUIRED)" \
 		"$(INNO_APP_ICON)" \
 		"$(INNO_APP_EXE)" \
 		"$(INNO_DEFAULT_DIR_NAME)" \

@@ -37,7 +37,8 @@ An installer is a setup program that guides Windows users through installing and
 1. Configure a PyInstaller app in `project.mk` and set `INNO_APP_EXE` to its Windows executable. The sample uses `dist/myapp-windows.exe`.
 2. Set `ENABLE_WINDOWS_INSTALLER=1` and `CI_BUILD_WINDOWS=1` in `project.mk`. Review the app name, publisher, and icon in the `INNO_*` settings.
 3. Include the installer output in `RELEASE_ARTIFACTS`. With the default output directory, use `dist/* Output/*.exe`.
-4. To build locally, install Inno Setup and run `make build-installer` in Git Bash or MSYS2 on Windows.
+4. Set INNO_PRIVILEGES_REQUIRED=lowest for a per-user install without UAC; the template default remains admin.
+5. To build locally, install Inno Setup and run `make build-installer` in Git Bash or MSYS2 on Windows.
 
 The build generates `installer.iss` from [the Inno Setup layout](../.mk/templates/installer.iss) and `project.mk`. Run `make gen-inno-iss` to generate the script on its own.
 
