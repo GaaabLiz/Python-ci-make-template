@@ -46,6 +46,7 @@ If generated files or narrative docs disagree with an executable configuration f
 | `.mk/scripts.py` | CLI entry point for CI settings, project metadata, icons, installers, and publisher files. |
 | `.mk/ci_config.py`, `.mk/project_metadata.py`, `.mk/winget.py` | Configuration validation and export, package metadata, and WinGet paths and manifests. |
 | `.mk/release_artifacts.py`, `.mk/inno.py` | Release file selection and staging, and Inno Setup script generation. |
+| `myapp/updater.py` | Reusable GitHub release download verification and OS-native update installer helpers; the sample CLI does not wire them into its UI. |
 | `myapp/` | Example CLI package, calculation, and generated package metadata module. |
 | `tests/` | Example tests; test path and command are configurable in `project.mk`. |
 | `resources/` | Sample SVG logo and generated icon formats. |

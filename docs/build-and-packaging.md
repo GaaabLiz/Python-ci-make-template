@@ -43,6 +43,10 @@ The build generates `installer.iss` from [the Inno Setup layout](../.mk/template
 
 The `make install-inno` helper installs Inno Setup with Chocolatey. It therefore needs Chocolatey to be installed first; see the [official Chocolatey setup guide](https://docs.chocolatey.org/en-us/choco/setup/). You can also install Inno Setup directly and skip that helper, but make sure `ISCC.exe` is available on your `PATH` so Make can find it.
 
+## In-app updater building blocks
+
+The sample package includes a reusable updater module at myapp/updater.py. It reads the latest stable release from GitHub, selects a caller-specified asset, verifies its size and SHA-256 digest while downloading, and prepares Windows, macOS, or Linux installation helpers that wait for the current process to exit. Protected macOS installs recheck a supplied SHA-256 digest from a root-owned temporary copy before requesting administrator permission. The sample CLI does not wire the updater to a settings screen; an application must supply its repository, installed version, exact platform asset names, install target, and user-facing controls.
+
 ## Release files
 
 `RELEASE_ARTIFACTS` defaults to `dist/*`. Add any installer or other native files outside `dist/` in `project.mk`. Quote paths with spaces, use `**` to match across directory levels, and prefix an exclusion with `!`. The CI package build handles the wheel and source archive separately.
