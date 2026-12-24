@@ -26,7 +26,7 @@ make build-exe-onefile
 
 The one-file app is placed in `dist/`. `make build-exe` creates a folder containing the app and its supporting files instead. `make build-app-onefile` builds the Python package and app together.
 
-The default keeps a terminal window open, which is right for command-line apps. Set `PYINSTALLER_WINDOWED=1` in `project.mk` only for an app with a graphical window. On macOS, a windowed app is saved as a `.app` bundle and packaged as a `.app.zip` file for download.
+The default keeps a terminal window open, which is right for command-line apps. Set `PYINSTALLER_WINDOWED=1` in `project.mk` only for an app with a graphical window. A windowed macOS build is a .app bundle packaged as both a .app.zip update asset and a DMG installer. CI builds separate x86_64 and arm64 assets. Linux windowed builds produce an x86_64 AppImage and .zsync metadata; configure the app PNG icon with its _PNG setting in project.mk. Linux assets are built on Ubuntu 22.04 and target compatible systems with glibc 2.35 or newer.
 
 For release builds, also set the needed `CI_BUILD_LINUX`, `CI_BUILD_MACOS`, or `CI_BUILD_WINDOWS` value to `1`. The release jobs generate the project version module before building PyInstaller apps.
 
@@ -58,6 +58,8 @@ Each enabled native build checks that its expected files exist and are included 
 make ci-build-release-assets
 make ci-verify-release-artifacts
 ```
+
+macOS bundles produced by the template are unsigned and not notarized. macOS may block the first launch; after trying to open the app, users can go to System Settings > Privacy & Security and choose Open Anyway. The release workflow does not remove quarantine metadata or bypass Gatekeeper. Add Developer ID signing and Apple notarization credentials to your own workflow before promising a notarized macOS release. See Apple's [instructions](https://support.apple.com/en-us/102445).
 
 ## App icons (optional)
 

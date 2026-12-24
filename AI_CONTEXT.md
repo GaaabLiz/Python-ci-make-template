@@ -26,7 +26,7 @@ If generated files or narrative docs disagree with an executable configuration f
 - Runtime dependencies are currently empty. Optional dependency groups are `dev` (pytest, pytest-cov, Ruff), `build` (PyInstaller), `typing` (`ty`), `docs` (`pdoc`), and `graphics` (image/PDF tooling).
 - `project.mk` defaults CI to Python `3.14`, tests on Ubuntu, macOS, and Windows, and pins uv to `0.13.6`.
 - Quality defaults to Ruff lint and format checks. Type checking is available and can be added to `CI_QUALITY_TARGETS`.
-- Standalone application builds and all publishers are optional. Publisher settings default to disabled (`0`).
+- Standalone application builds and all publishers are optional. Publisher settings default to disabled (`0`). Windowed native release builds use AppImage on Linux and architecture-specific app bundles on macOS.
 - `myapp/project.py` is generated from `pyproject.toml` by the Make workflow; do not use it as the source of package metadata.
 
 ## Main files and folders
@@ -46,6 +46,7 @@ If generated files or narrative docs disagree with an executable configuration f
 | `.mk/scripts.py` | CLI entry point for CI settings, project metadata, icons, installers, and publisher files. |
 | `.mk/ci_config.py`, `.mk/project_metadata.py`, `.mk/winget.py` | Configuration validation and export, package metadata, and WinGet paths and manifests. |
 | `.mk/release_artifacts.py`, `.mk/inno.py` | Release file selection and staging, and Inno Setup script generation. |
+| `.mk/appimage.py` | Pinned AppImage and zsync generation for Linux GUI releases. |
 | `myapp/updater.py` | Reusable GitHub release download verification and OS-native update installer helpers; the sample CLI does not wire them into its UI. |
 | `myapp/` | Example CLI package, calculation, and generated package metadata module. |
 | `tests/` | Example tests; test path and command are configurable in `project.mk`. |
@@ -77,7 +78,7 @@ The workflow starts on a pushed `v[0-9]*` tag.
 
 1. `ci-config` prints and validates release settings and confirms the tag commit belongs to `RELEASE_TARGET_BRANCH`.
 2. `ci-gate` calls the reusable CI workflow. Its tagged package build verifies the tag matches `pyproject.toml` and creates the release notes and package artifacts.
-3. After the gate, the draft release, optional API docs, configured native builds, and optional PyPI publication can run independently. The native jobs share an action that builds and stages the verified files using `RELEASE_ARTIFACTS`. The Windows job checks the enabled Inno Setup `.exe`. Uploads retain each file's repository-relative path for the download jobs.
+3. After the gate, the draft release, optional API docs, configured native builds, and optional PyPI publication can run independently. The native jobs share an action that builds and stages the verified files using `RELEASE_ARTIFACTS`. Linux runs on Ubuntu 22.04; windowed builds stage an x86_64 AppImage and `.zsync` metadata. macOS uses Intel x86_64 and Apple Silicon arm64 runners and stages `.app.zip` update files plus DMG installers. Windows checks the enabled Inno Setup `.exe`. Uploads retain each file's repository-relative path for the download jobs.
 4. `release-ready` requires valid configuration, the successful CI gate, the draft release, and all enabled native builds. A native build disabled in `project.mk` is allowed to be skipped.
 5. `publish-release` makes the GitHub Release public only after `release-ready` and PyPI publication when PyPI is enabled. It downloads the verified package distributions, release notes, and enabled native assets.
 6. Docker Hub, Chocolatey, Homebrew, and WinGet publishing jobs run after the GitHub Release is published, when individually enabled. Homebrew also waits for successful PyPI publication. Failure of a downstream publisher does not roll back the GitHub Release.

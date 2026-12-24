@@ -113,6 +113,11 @@ CI_BUILD_WINDOWS ?= 0
 # Set it only when you want CI/release jobs to build PyInstaller executables too.
 APPS_LIST ?=
 
+# Native GUI release assets currently target Linux x86_64 and both macOS architectures.
+# GitHub Actions overrides MACOS_ARCH for its Intel and Apple Silicon matrix builds.
+LINUX_ARCH ?= x86_64
+MACOS_ARCH ?= $(shell uname -m)
+
 # Set to 1 only for GUI apps; CLI applications should keep a visible console.
 PYINSTALLER_WINDOWED ?= 0
 
@@ -124,6 +129,8 @@ PYINSTALLER_WINDOWED ?= 0
 #   <id>_MAIN  := $(PYTHON_MAIN_PACKAGE)/cli.py   # Entry-point script for PyInstaller
 #   <id>_ICO   := resources/logo.ico              # Windows icon (.ico)
 #   <id>_ICNS  := resources/logo.icns             # macOS  icon (.icns)
+#   <id>_PNG   := resources/logo-256x256.png       # Linux AppImage icon (windowed apps)
+#   <id>_MACOS_BUNDLE_IDENTIFIER := com.example.myapp # Optional macOS bundle identifier
 #
 # Example (single CLI app):
 #   APPS_LIST      := myapp
