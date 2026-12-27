@@ -12,6 +12,7 @@ The sample command `python -m myapp` prints `2 + 3 = 5`. Its actual calculation 
 - `.github/actions/*/action.yml` defines the shared steps that those workflows call.
 - `.github/workflows/template-context-cleanup.yml` removes `AGENTS.md`, `AI_CONTEXT.md`, `CLAUDE.md`, `GEMINI.md`, `.aider.conf.yml`, `.windsurfrules`, `.github/copilot-instructions.md`, `.clinerules/project-context.md`, and `.cursor/rules/project.mdc` from a newly generated repository, then removes itself in the cleanup commit.
 - `project.mk` defines project settings and their defaults. Defaults use literal values or refer to settings declared in the same file. Command-line Make assignments can override its `?=` defaults.
+- The version in the `Makefile` header tracks this template version and must be updated with `pyproject.toml` when releasing this template. The `update-python-template` skill uses a separate upstream commit marker to identify an exact snapshot.
 - `Makefile` loads the reusable developer, build, release, and CI targets from `.mk/`. Workflows call these targets so local and hosted operations share behavior.
 - `pyproject.toml` defines package identity, version, supported Python, dependencies, and build backend. `uv.lock` records resolved dependencies and must stay in sync.
 - `docs/` describes intended use. Update relevant prose and `docs/ci-workflows.drawio` whenever GitHub Actions behavior changes, including CI, release, and template setup.
@@ -33,6 +34,7 @@ If generated files or narrative docs disagree with an executable configuration f
 
 | Path | Role |
 | --- | --- |
+| `skills/update-python-template/SKILL.md` | Portable agent instructions for updating generated projects from upstream main. |
 | `project.mk` | Project identity, build paths, CI settings, release settings, app configuration, and publisher options. Start here for template customization. |
 | `Makefile` | Default help, platform detection, and includes for the shared Make targets. |
 | `.mk/*.mk` | Shared targets grouped by development, build, CI, release, and publishing. |

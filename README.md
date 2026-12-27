@@ -23,6 +23,12 @@ You usually only need to edit `pyproject.toml` and `project.mk`:
 - `project.mk` contains the settings for your project: package folder, tests, supported Python versions, release files, and optional publishers.
 - `Makefile` lists the shared commands and loads their implementations from `.mk/`.
 
+## Update an existing project
+
+The [update-python-template skill](skills/update-python-template/SKILL.md) guides an AI coding agent through updating a generated project from this repository's current `main`. Install or copy the `skills/update-python-template` directory into a skill location supported by your agent, then invoke `update-python-template` in the project to update. For Codex, one option is to copy it to `~/.codex/skills/update-python-template` and start a new session.
+
+The skill compares the original template snapshot, the project, and upstream, retaining project customization where compatible. It records the upstream commit in `.template-upstream` after a successful update. Existing projects may need to supply their original template commit if it cannot be identified reliably; the Makefile version alone does not identify a unique commit. Review changes and resolve any reported conflicts before committing.
+
 ## What this template does
 
 - Uses the same `make` commands on your computer and in GitHub Actions.
