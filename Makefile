@@ -21,7 +21,7 @@
 # | |  | |/ ____ \| . \| |____| |     _| |_| |____| |____
 # |_|  |_/_/    \_\_|\_\______|_|    |_____|______|______|
 #
-#                           VERSION 2.0.0
+#                           VERSION 0.0.2
 #
 #  A reusable, self-documenting Makefile template for Python projects
 #  managed with `uv`.
